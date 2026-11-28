@@ -1,87 +1,23 @@
-# Yocket Profile Scraper
+# Yocket admissions profile scraper
 
-This project is a web scraping script that extracts profile data from the Yocket website using Selenium and BeautifulSoup. The script automates the process of logging in, navigating through the website, and collecting information about student profiles.
+A Python data-collection prototype built for a graduate admissions project. Selenium opens Yocket in Chrome, applies a set of admissions filters and reads profile cards. pandas writes the collected rows to CSV. The selectors target a particular version of Yocket's interface.
 
-## Prerequisites
+## Data and output
 
-- Python 3.11 or higher
-- ChromeDriver (ensure it matches the version of your Chrome browser)
-- Required Python libraries
+The script records name, intake year and semester, university, course, GRE, IELTS and TOEFL. Missing test scores start at `-1`. Cleanup closes the browser and writes `yocket_profiles_new.csv` in the working directory, including partial results collected before an error. Running it again can overwrite that file.
 
-## Installation
+The checked-in `yocket_profiles_admits.csv` also has a `Status` column. The current script does not write that column. Its export has a different schema from the seven-feature training CSV used by the [admission predictor](https://github.com/RetiredEp/graduate_admission_predictor).
 
-1. **Clone the repository:**
+## Local setup
 
-   ```bash
-   git clone <repository_url>
-   cd my_project
-   ```
+Use Python 3.11+ with a compatible Chrome and ChromeDriver. In a virtual environment, run:
 
-2. **Set up a virtual environment:**
-
-   ```bash
-   python -m venv venv
-   source venv/bin/activate  # or `venv\Scripts\activate` on Windows
-   ```
-
-3. **Install the required Python packages:**
-
-   ```bash
-   pip install -r requirements.txt
-   ```
-
-4. **Download ChromeDriver:**
-
-   - Ensure that you download the version of ChromeDriver that matches your Chrome browser version from [here](https://sites.google.com/chromium.org/driver/).
-   - Place the `chromedriver.exe` file in a suitable location and update the `service` path in the script accordingly.
-
-## Usage
-
-1. **Activate the virtual environment:**
-
-   ```bash
-   source venv/bin/activate  # or `venv\Scripts\activate` on Windows
-   ```
-
-2. **Run the script:**
-
-   ```bash
-   python yocket_profiles_scraping.py
-   ```
-
-   - You will be prompted to enter your OTP after the script navigates to the login page.
-
-3. **Output:**
-
-   - The script collects profile data and saves it to `yocket_profiles.csv` in the project directory.
-
-## Script Overview
-
-- **Configuration**: Configures Chrome options and initializes the ChromeDriver.
-- **Login**: Automates the login process by entering the phone number and OTP.
-- **Navigation**: Navigates through various sections of the Yocket website to apply filters.
-- **Data Extraction**: Extracts profile details including names, intake years, universities applied to, and test scores.
-- **Output**: Saves the collected data into a CSV file.
-
-## Requirements
-
-- `selenium`
-- `beautifulsoup4`
-- `pandas`
-
-Ensure these are listed in the `requirements.txt` file:
-
-```
-selenium
-beautifulsoup4
-pandas
+```sh
+python -m pip install -r requirements.txt
 ```
 
-## Troubleshooting
+In [the scraper](yocket_profiles_scraping.py), replace the machine-specific ChromeDriver path and read your own authorized login number from private configuration. The script contains a literal phone number. It prompts for an OTP in the terminal, but the automated OTP submission is commented out. Complete verification in the visible browser during the pause.
 
-- **Chromedriver Path**: Make sure the path to `chromedriver.exe` in the script matches the location where you have stored it.
-- **Dependencies**: Ensure all required libraries are installed correctly. If you encounter issues, consider reinstalling the libraries or checking for version compatibility.
+With permission to collect the intended data, run `python yocket_profiles_scraping.py` from the directory where you want the CSV. The original filter sequence targets admitted US computer-science applicants for the 2025 intake. Fixed-position selectors and fixed load-more counts can stop early when the page or available results change.
 
-## License
-
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+Use synthetic or de-identified examples for sharing. The repository's sample export contains names alongside admissions information.
